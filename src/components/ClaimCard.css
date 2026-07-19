@@ -1,0 +1,181 @@
+.claim-card {
+  padding: 18px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.4s ease var(--delay, 0s), transform 0.4s ease var(--delay, 0s), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.claim-card--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.claim-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+/* Verdict variants */
+.claim-card--entailment {
+  border-left: 3px solid var(--green-400);
+}
+.claim-card--entailment:hover {
+  border-color: var(--green-400);
+  background: rgba(74, 222, 128, 0.04);
+  box-shadow: 0 4px 24px rgba(74, 222, 128, 0.08);
+}
+
+.claim-card--contradiction {
+  border-left: 3px solid var(--red-400);
+}
+.claim-card--contradiction:hover {
+  border-color: var(--red-400);
+  background: rgba(248, 113, 113, 0.04);
+  box-shadow: 0 4px 24px rgba(248, 113, 113, 0.12);
+}
+
+.claim-card--neutral {
+  border-left: 3px solid var(--gray-400);
+}
+.claim-card--neutral:hover {
+  border-color: var(--gray-400);
+  background: rgba(156, 163, 175, 0.04);
+}
+
+/* Card header */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.card-number {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.num-label {
+  font-size: 0.6rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.num-value {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Verdict badge */
+.verdict-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.badge--green {
+  background: var(--green-900);
+  border: 1px solid var(--green-border);
+  color: var(--green-400);
+}
+
+.badge--red {
+  background: var(--red-900);
+  border: 1px solid var(--red-border);
+  color: var(--red-400);
+}
+
+.badge--gray {
+  background: var(--gray-900);
+  border: 1px solid var(--gray-border);
+  color: var(--gray-400);
+}
+
+.verdict-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+/* Triple row */
+.triple-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.triple-node {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.triple-node--subject {
+  background: rgba(167, 139, 250, 0.08);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+.triple-node--object {
+  background: rgba(34, 211, 238, 0.06);
+  border: 1px solid rgba(34, 211, 238, 0.18);
+}
+
+.triple-tag {
+  font-size: 0.6rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.triple-node--subject .triple-tag { color: var(--purple-400); }
+.triple-node--object  .triple-tag { color: var(--cyan-400); }
+
+.triple-value {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+/* Arrow/predicate connector */
+.triple-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.triple-predicate {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
