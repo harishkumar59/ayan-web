@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useRef } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import Header from './components/Header';
 import AuditForm from './components/AuditForm';
 import LoadingSpinner from './components/LoadingSpinner';
@@ -331,6 +332,7 @@ export default function App() {
         </p>
         <p className="footer-sub">Hallucination detection powered by triple-based reasoning graphs</p>
       </footer>
+      <Analytics />
     </div>
   );
 }
